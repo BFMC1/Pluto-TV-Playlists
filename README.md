@@ -1,91 +1,34 @@
-# 🌎 PLUTO TV PLAYLISTS
+# Pluto TV US
 
-![Auto Update](https://img.shields.io/badge/Token-Auto%20Updated-brightgreen)
+[![Auto Pluto Update](https://github.com/BFMC1/Pluto-TV-Playlists/actions/workflows/auto.yml/badge.svg)](https://github.com/BFMC1/Pluto-TV-Playlists/actions/workflows/auto.yml)
 
----
+Use these two URLs in your IPTV player.
 
-# Pluto TV Playlists
+- [US playlist](https://raw.githubusercontent.com/BFMC1/Pluto-TV-Playlists/main/output/plutotv_us.m3u8)
+- [US XMLTV guide](https://raw.githubusercontent.com/BFMC1/Pluto-TV-Playlists/main/output/plutotv_us.xml)
 
-This repository provides an automatically updated Pluto TV M3U playlist with EPG.  
-**Important:** Each user must use their own unique `client_id` (UUID) to avoid stream conflicts on Pluto TV servers.
+Refresh both URLs hourly. Downloaded copies can expire. Availability depends on location.
+The workflow requests an update at minute 17 of every hour UTC. GitHub can delay scheduled runs.
+Use **Actions → Auto Pluto Update → Run workflow** on main for a manual refresh.
 
----
+## Local generation
 
-## Step 1: Fork This Repository
+Use Node.js 24 and run these commands from the repository root.
 
-1. Click the **Fork** button on the top right of this repo.  
-2. You now have your own copy of the repo in your GitHub account.
-
----
-
-## Step 2: Generate Your Client ID (UUID)
-
-You need a unique client ID for Pluto TV:
-
-- Go to [https://www.uuidgenerator.net/](https://www.uuidgenerator.net/) and generate a new UUID.  
-- Example: `9a1cce51-2d2f-4b6c-9f8e-1e2d0a3b4c5d`
-- Copy the UUID.
-
----
-
-## Step 3: Edit `config.json`
-
-Open the `config.json` file in your fork and replace the default client_id with your UUID:
-
-```json
-{
-  "client_id": "PASTE_YOUR_UNIQUE_UUID_HERE"
-}
+```sh
+npm ci
+npm test
+npm run generate
+npm run validate
 ```
 
-### Step 4: Run GitHub Actions
+The US configuration writes to output/. The generator checks the US session, channel IDs,
+stream links and programme times before writing. An expired session or mismatched guide
+fails the run. If main changes during a run, a rejected push preserves the newer commit.
+Rerun the workflow from the latest main.
 
-After editing `config.json`:
+Generated URLs contain temporary session tokens which may include IP and location data.
+Review this exposure before publishing. Use your own clientID in config.json for a separate installation.
 
-1. Go to the **Actions** tab in your fork.
-2. Select **All workflows** the click **Auto Pluto Update**.
-3. Click **Run workflow**.
-4. Wait for the workflow to finish. The playlist will now be updated with your unique client ID.
-
-### Step 5: Access Your M3U8 Playlist
-
-After running the workflow:
-
-1. Go to the `output/` folder in your forked repository.  
-2. You will find your **personalized M3U8 playlist** (`plutotv_us.m3u8`) that uses your own client ID.  
-3. Open the .m3u8 file → tap the three dots (mobile) → select View → copy the URL.
-On desktop, just click Raw → copy the URL.
-### Example RAW URL format:
-```text
-https://raw.githubusercontent.com/NasiLemakk/Pluto-TV-Playlists/main/plutotv_us.m3u
-```
-Add the URL above as a remote playlist in your IPTV player (TiviMate, IPTV Smarters, OTT Navigator, etc).
-
-
-> **Note:** Each user will have their own playlist file generated automatically with their unique client ID and JWT token.
----
-
-### **⚡ Automatic Token Update**
-
-This repository uses GitHub Actions to automatically refresh the Pluto TV session token and regenerate the M3U playlist.
-
-No manual intervention required.
-
----
-
-## 📺 EPG Links
-```text
-https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/all.xml
-```
-
-## Credits
-
-This project is based on pluto_tv_scraper by 4v3ngR.
-
-Original project:  
-https://github.com/4v3ngR/pluto_tv_scraper
-
-Some modifications and customization were made for this repository.
-
-EPG data provided by [Matt Huisman](https://github.com/matthuisman)  
-Source: https://github.com/matthuisman/i.mjh.nz
+Based on [4v3ngR/pluto_tv_scraper](https://github.com/4v3ngR/pluto_tv_scraper).
+See [LICENSE](LICENSE).

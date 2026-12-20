@@ -9,7 +9,8 @@
   "scripts": {
     "generate": "node ./index.js",
     "serve": "node ./index.js --port 8080",
-    "test": "node --test"
+    "test": "node --test",
+    "validate": "node lib/validate.js"
   },
   "bin": {
     "plutotv-scraper": "./index.js"
